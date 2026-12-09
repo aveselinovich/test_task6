@@ -1,9 +1,8 @@
-# Домашнее задание 6: статический анализ и CI
+# ДЗ 6 — Статический анализ и CI
 
-Проект исправлен и настроен для последовательного запуска Black, Flake8,
-flake8-cognitive-complexity, Pyrefly, Vulture, Bandit и Pytest.
+Репозиторий: https://github.com/aveselinovich/test_task6
 
-## Локальный запуск
+## Запуск локально
 
 ```bash
 python3 -m venv .venv
@@ -11,23 +10,21 @@ python3 -m venv .venv
 .venv/bin/python scripts/run_static_analysis.py
 ```
 
-Фактический отчёт сохраняется в `reports/static-analysis.md`. В GitHub Actions
-этот же файл публикуется в summary задания и загружается как artifact
-`static-analysis-report`.
+Для системных тестов требуется Java 17.
 
-Перед сдачей создайте публичный репозиторий и замените содержимое
-`GitHubURL.txt` на его URL.
+Порядок проверок: Black, Flake8, когнитивная сложность, Pyrefly, Vulture, Bandit, pytest.
 
-## Дополнительная диагностика для отчёта на 10 баллов
-
-После основной цепочки выполните:
+Дополнительная диагностика исходного кода и тестов:
 
 ```bash
 .venv/bin/python scripts/collect_diagnostics.py
 ```
 
-Скрипт собирает вывод анализаторов для исходного архива и полный анализ
-тестов в `reports/additional-diagnostics.md`. Это не заменяет обязательные
-проверки. `reports/source-changes.diff` содержит точные изменения исходников
-и тестов. `reports/previous-local-run.md` — исторический локальный отчёт,
-не подтверждение нового CI. Для сдачи используйте свежий artifact из Actions.
+## Отчёты
+
+- `ANALYTICAL_REPORT.md` — описание исправлений и настроек.
+- `reports/static-analysis.md` — результаты обязательных проверок.
+- `reports/additional-diagnostics.md` — дополнительный анализ.
+- `reports/source-changes.diff` — diff первоначального этапа исправлений.
+
+В GitHub Actions отчёты доступны в artifact `static-analysis-report`.
