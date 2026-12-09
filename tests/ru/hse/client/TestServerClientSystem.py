@@ -8,20 +8,29 @@ from subprocess import PIPE, Popen, TimeoutExpired
 from uuid import uuid4
 
 import pytest
+import requests
 
 from ru.hse.client.Client import Client
 
 
 def _wait_port(host: str, port: int, timeout_s: float = 10.0) -> None:
-    deadline = time.time() + timeout_s
-    while time.time() < deadline:
-        try:
-            with socket.create_connection((host, port), timeout=0.3):
-                return
-        except OSError:
-            time.sleep(0.1)
-    raise RuntimeError(f"Server did not start on {host}:{port} within {timeout_s}s")
+    deadline = time.monotonic() + timeout_s
+    url = f"http://{host}:{port}"
 
+    with requests.Session() as session:
+        session.trust_env = False
+
+        while time.monotonic() < deadline:
+            try:
+                response = session.get(url, timeout=0.5)
+                if response.status_code == 200:
+                    return
+            except requests.RequestException:
+                pass
+
+            time.sleep(0.1)
+
+    raise RuntimeError(f"Server not ready: {url}")
 
 def _find_free_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
