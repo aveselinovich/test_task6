@@ -32,6 +32,7 @@ def _wait_port(host: str, port: int, timeout_s: float = 10.0) -> None:
 
     raise RuntimeError(f"Server not ready: {url}")
 
+
 def _find_free_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
         listener.bind(("127.0.0.1", 0))
